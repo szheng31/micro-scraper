@@ -7,9 +7,9 @@ import math
 STORES = {
     "145": "Flushing, NY",
     "115": "Brooklyn, NY",
-    "625": "Yonkers, NY",
-    "085": "Paterson, NJ",
-    "121": "North Jersey, NJ",
+    "105": "Yonkers, NY",
+    "171": "Westbury, NY",
+    "075": "North Jersey, NJ",
 }
 
 

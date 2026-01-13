@@ -151,6 +151,10 @@ class SettingsScreen(ModalScreen):
                     checked = store_id in self.settings['locations']
                     yield Checkbox(f"{store_name}", value=checked, id=f"store-{store_id}", classes="store-checkbox")
             
+            with Horizontal(classes="setting-row"):
+                yield Label("Custom Store ID:")
+                yield Input(value=self.settings.get('custom_store_id', ''), placeholder="e.g. 181", id="custom-store-input")
+            
             with Vertical(id="category-section"):
                 yield Label("Category Filter:")
                 yield Checkbox("Computer Parts Only", value=self.settings.get('computer_parts_only', True), id="computer-parts-only", classes="store-checkbox")
@@ -180,6 +184,11 @@ class SettingsScreen(ModalScreen):
             if checkbox.value:
                 locations.append(store_id)
         
+        # Get custom store ID
+        custom_store_id = self.query_one("#custom-store-input", Input).value.strip()
+        if custom_store_id and custom_store_id not in locations:
+            locations.append(custom_store_id)
+        
         # Get category filter
         computer_parts_only = self.query_one("#computer-parts-only", Checkbox).value
         
@@ -189,6 +198,7 @@ class SettingsScreen(ModalScreen):
             'delay': delay,
             'locations': locations if locations else ["145"],  # Default to Flushing if none selected
             'computer_parts_only': computer_parts_only,
+            'custom_store_id': custom_store_id,
         })
     
     def action_cancel(self) -> None:
@@ -246,6 +256,7 @@ class MicroCenterApp(App):
             'delay': 1.0,
             'locations': ["145"],  # Default: Flushing
             'computer_parts_only': True,
+            'custom_store_id': '',
         }
     
     def compose(self) -> ComposeResult:
